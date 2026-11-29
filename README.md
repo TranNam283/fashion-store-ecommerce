@@ -1,4 +1,4 @@
-﻿# E-Commerce Project - Full Stack Application
+# Fashion Store E-Commerce
 
 Dự án website thương mại điện tử sử dụng React.js + Node.js + MySQL.
 
@@ -8,8 +8,8 @@ Dự án website thương mại điện tử sử dụng React.js + Node.js + My
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/TranNam283/kiemthuphanmem.git
-cd kiemthuphanmem
+git clone https://github.com/TranNam283/fashion-store-ecommerce.git
+cd fashion-store-ecommerce
 
 # 2. Chạy Docker (TỰ ĐỘNG import dữ liệu)
 docker-compose up -d --build
