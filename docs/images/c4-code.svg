@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 410" role="img" aria-labelledby="title">
+  <title id="title">C4 mức mã nguồn cho luồng đặt hàng</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5 0 10z" fill="#526278"/>
+    </marker>
+  </defs>
+  <rect width="930" height="410" fill="#fff"/>
+  <g stroke="#526278" stroke-width="1.4" fill="none" marker-end="url(#arrow)">
+    <path d="M247 105H352"/>
+    <path d="M577 105H682"/>
+    <path d="M794 144V224"/>
+    <path d="M682 273H577"/>
+    <path d="M794 329V370H134V329"/>
+    <path d="M247 273H352"/>
+  </g>
+  <g fill="#344459" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">
+    <text x="299" y="94">Gửi dữ liệu</text>
+    <text x="629" y="94">Gọi route</text>
+    <text x="803" y="188" text-anchor="start">Gọi nghiệp vụ</text>
+    <text x="629" y="262">Lưu chi tiết</text>
+    <text x="465" y="391">Lưu dữ liệu đơn hàng</text>
+    <text x="299" y="262">Gồm dòng hàng</text>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#162842">
+    <g transform="translate(22 61)">
+      <rect width="225" height="83" fill="#fff" stroke="#526278" stroke-width="1.4"/>
+      <path d="M0 31V0H225V31Z" fill="#eaf2fb" stroke="#526278" stroke-width="1.4"/>
+      <text x="112.5" y="21" font-size="15" font-weight="bold" text-anchor="middle">OrderHomePage</text>
+      <text x="12" y="57" font-size="14">Trang đặt hàng</text>
+    </g>
+    <g transform="translate(352 61)">
+      <rect width="225" height="83" fill="#fff" stroke="#526278" stroke-width="1.4"/>
+      <path d="M0 31V0H225V31Z" fill="#eaf2fb" stroke="#526278" stroke-width="1.4"/>
+      <text x="112.5" y="21" font-size="15" font-weight="bold" text-anchor="middle">orderService.js · React</text>
+      <text x="12" y="57" font-size="14">createNewOrderService()</text>
+    </g>
+    <g transform="translate(682 61)">
+      <rect width="225" height="83" fill="#fff" stroke="#526278" stroke-width="1.4"/>
+      <path d="M0 31V0H225V31Z" fill="#eaf2fb" stroke="#526278" stroke-width="1.4"/>
+      <text x="112.5" y="21" font-size="15" font-weight="bold" text-anchor="middle">OrderController</text>
+      <text x="12" y="57" font-size="14">createNewOrder()</text>
+    </g>
+    <g transform="translate(22 224)">
+      <rect width="225" height="105" fill="#fff" stroke="#526278" stroke-width="1.4"/>
+      <path d="M0 31V0H225V31Z" fill="#edf2f6" stroke="#526278" stroke-width="1.4"/>
+      <text x="112.5" y="21" font-size="15" font-weight="bold" text-anchor="middle">OrderProduct</text>
+      <text x="12" y="51" font-size="14">addressUserId</text>
+      <text x="12" y="72" font-size="14">statusId</text>
+      <text x="12" y="93" font-size="14">shippingData</text>
+    </g>
+    <g transform="translate(352 224)">
+      <rect width="225" height="105" fill="#fff" stroke="#526278" stroke-width="1.4"/>
+      <path d="M0 31V0H225V31Z" fill="#edf2f6" stroke="#526278" stroke-width="1.4"/>
+      <text x="112.5" y="21" font-size="15" font-weight="bold" text-anchor="middle">OrderDetail</text>
+      <text x="12" y="51" font-size="14">orderId</text>
+      <text x="12" y="72" font-size="14">productId</text>
+      <text x="12" y="93" font-size="14">quantity</text>
+    </g>
+    <g transform="translate(682 224)">
+      <rect width="225" height="105" fill="#fff" stroke="#526278" stroke-width="1.4"/>
+      <path d="M0 31V0H225V31Z" fill="#eaf2fb" stroke="#526278" stroke-width="1.4"/>
+      <text x="112.5" y="21" font-size="15" font-weight="bold" text-anchor="middle">OrderService</text>
+      <text x="12" y="57" font-size="14">createNewOrder()</text>
+      <text x="12" y="80" font-size="14">getAllOrdersByUser()</text>
+    </g>
+  </g>
+</svg>

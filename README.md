@@ -105,148 +105,137 @@ Fashion Store là website bán quần áo trực tuyến với giao diện mua s
 **Quy trình xử lý giỏ hàng.** Khách hàng chọn biến thể và số lượng. Hệ thống kiểm tra tồn kho, cập nhật giỏ và tính lại tổng tiền sau khi thay đổi.
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 flowchart TD
-    A["Chọn biến thể và số lượng"] -->|Gửi yêu cầu| B["Kiểm tra dữ liệu và tồn kho"]
-    B -->|Vượt số lượng khả dụng| C["Thông báo số lượng còn lại"]
-    B -->|Còn đủ hàng| D["Thêm mục hoặc cập nhật số lượng"]
-    D -->|Đã lưu| E["Tải lại giỏ hàng và tổng tiền"]
-    E -->|Chọn xóa| F["Xóa mục đã chọn"]
-    F -->|Đã xóa| E
+    S(( )) --> A["Mở trang sản phẩm"]
+    A -->|Chọn mẫu và số lượng| B["Gửi yêu cầu cập nhật giỏ"]
+    B --> D{"Đủ tồn kho?"}
+    D -->|Có| E["Thêm mục hoặc lưu số lượng"]
+    D -->|Không| F["Báo số lượng còn lại"]
+    E --> G["Hiển thị giỏ hàng và tổng tiền"]
+    F -->|Chọn lại số lượng| B
+    G --> X(( ))
+    class S,X terminal
+    classDef terminal fill:#344358,stroke:#344358
 ```
 
 **Quy trình đặt hàng và thanh toán.** Khách hàng xác nhận giỏ và thông tin giao hàng, sau đó chọn COD hoặc cổng thanh toán trực tuyến. Hệ thống ghi nhận đơn hàng và kết quả xử lý.
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 flowchart TD
-    A["Kiểm tra giỏ và chọn địa chỉ"] -->|Xác nhận thông tin giao hàng| B["Chọn phương thức thanh toán"]
-    B -->|Thanh toán khi nhận hàng| C["Gửi yêu cầu tạo đơn"]
-    B -->|Thanh toán trực tuyến| D["Chuyển sang cổng thanh toán"]
-    D -->|Quay lại từ cổng thanh toán| E["Xử lý kết quả thanh toán"]
-    E -->|Được xác nhận| C
-    E -->|Xác nhận thất bại| F["Hiển thị kết quả hoặc dừng tạo đơn"]
-    C -->|Ghi dữ liệu thành công| G["Hiển thị đơn mua"]
+    subgraph store["Khách hàng và cửa hàng"]
+        direction TB
+        S(( )) --> A["Kiểm tra giỏ và chọn địa chỉ"]
+        A --> B{"Phương thức thanh toán?"}
+        B -->|Khi nhận hàng| C["Gửi yêu cầu tạo đơn"]
+        E{"Kết quả được xác nhận?"}
+        E -->|Có| C
+        E -->|Không| F["Dừng tạo đơn"]
+        C --> G["Hiển thị đơn mua"]
+        G --> X(( ))
+    end
+    subgraph gateway["Cổng thanh toán"]
+        I["Xử lý giao dịch"]
+    end
+    B -->|Trực tuyến| I
+    I -->|Trả về trang kết quả| E
+    class S,X terminal
+    classDef terminal fill:#344358,stroke:#344358
 ```
 
 **Quy trình quản trị hệ thống.** Người dùng đăng nhập để truy cập các chức năng quản trị tương ứng với vai trò.
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 flowchart TD
-    A["Đăng nhập"] -->|Gửi thông tin tài khoản| B["Kiểm tra mật khẩu và vai trò"]
-    B -->|Quản trị viên hoặc nhân viên bán hàng| C["Mở khu vực quản trị"]
-    B -->|Tài khoản khách hàng| D["Về trang cửa hàng"]
-    B -->|Thông tin không hợp lệ| E["Hiển thị lỗi đăng nhập"]
-    C -->|Chọn nghiệp vụ| F["Sản phẩm, đơn hàng hoặc nhập hàng"]
-    F -->|Gửi thao tác| G["API xử lý theo quyền của chức năng"]
+    S(( )) --> A["Đăng nhập"]
+    A --> B{"Tài khoản hợp lệ?"}
+    B -->|Không| H["Hiển thị lỗi"]
+    B -->|Có| C{"Có vai trò quản trị?"}
+    C -->|Không| D["Về trang cửa hàng"]
+    C -->|Có| E["Mở khu vực quản trị"]
+    E --> F{"Chọn nghiệp vụ"}
+    F -->|Sản phẩm| P["Cập nhật hàng hóa"]
+    F -->|Đơn hàng| Q["Xử lý đơn mua"]
+    F -->|Nhập hàng| R["Quản lý phiếu nhập"]
+    P --> X(( ))
+    Q --> X
+    R --> X
+    class S,X terminal
+    classDef terminal fill:#344358,stroke:#344358
 ```
 
 ### 1.3.3. Use case
 
 **Sơ đồ tổng quan**
 
-```mermaid
-flowchart LR
-    K(["Khách hàng"])
-    N(["Nhân viên bán hàng"])
-    Q(["Quản trị viên"])
-    U["Tài khoản và quyền truy cập"]
-    S["Danh mục sản phẩm"]
-    G["Giỏ hàng và thanh toán"]
-    D["Đơn hàng"]
-    B["Bài viết và đánh giá"]
-    K -->|Đăng nhập| U
-    K -->|Duyệt sản phẩm| S
-    K -->|Mua hàng| G
-    K -->|Theo dõi| D
-    K -->|Tương tác| B
-    N -->|Cập nhật hàng hóa| S
-    N -->|Xử lý đơn| D
-    Q -->|Quản lý tài khoản| U
-    Q -->|Quản lý sản phẩm| S
-    Q -->|Theo dõi và xử lý| D
-    Q -->|Quản lý nội dung| B
-```
+![Use case tổng quan](docs/images/use-case-tong-quan.svg)
 
 **UC1 · Kiểm soát truy cập**
 
-```mermaid
-flowchart LR
-    K(["Khách hàng"]) -->|Tạo tài khoản| A["Đăng ký"]
-    K -->|Dùng tài khoản| B["Đăng nhập"]
-    Q(["Nhân viên và quản trị viên"]) -->|Dùng tài khoản| B
-    B -->|Đăng nhập hợp lệ| C["Điều hướng theo vai trò"]
-    A -->|Xác minh thông tin đăng ký| D["Xác thực liên hệ"]
-```
+![Kiểm soát truy cập](docs/images/use-case-truy-cap.svg)
 
 **UC2 · Quản lý sản phẩm**
 
-```mermaid
-flowchart LR
-    K(["Khách hàng"]) -->|Tìm theo nhu cầu| A["Tìm kiếm, lọc và xem chi tiết"]
-    N(["Nhân viên bán hàng"]) -->|Xử lý hàng hóa| B["Cập nhật sản phẩm và nhập hàng"]
-    Q(["Quản trị viên"]) -->|Cấu hình danh mục| C["Quản lý danh mục và nhãn hàng"]
-    Q -->|Xử lý hàng hóa| B
-```
+![Quản lý sản phẩm](docs/images/use-case-san-pham.svg)
 
 **UC3 · Quản lý giỏ hàng**
 
-```mermaid
-flowchart LR
-    K(["Khách hàng"]) -->|Mở giỏ| A["Xem các mục đã chọn"]
-    K -->|Chọn biến thể hoặc đổi số lượng| B["Thêm hoặc cập nhật mục"]
-    B -->|Kiểm tra trước khi lưu| D["Đối chiếu tồn kho"]
-    K -->|Bỏ mặt hàng| C["Xóa mục khỏi giỏ"]
-```
+![Quản lý giỏ hàng](docs/images/use-case-gio-hang.svg)
 
 **UC4 · Quản lý đơn hàng**
 
-```mermaid
-flowchart LR
-    K(["Khách hàng"]) -->|Theo dõi đơn đã mua| A["Xem đơn và chi tiết"]
-    K -->|Yêu cầu hủy| B["Hủy đơn"]
-    N(["Nhân viên và quản trị viên"]) -->|Theo dõi đơn| C["Xem danh sách đơn"]
-    N -->|Xử lý đơn| D["Cập nhật trạng thái"]
-```
+![Quản lý đơn hàng](docs/images/use-case-don-hang.svg)
 
 **UC5 · Quản lý thanh toán**
 
-```mermaid
-flowchart LR
-    K(["Khách hàng"]) -->|Chọn phương thức| A["COD, PayPal hoặc VNPAY"]
-    A -->|Xử lý kết quả| B["Ghi nhận thanh toán"]
-    N(["Nhân viên và quản trị viên"]) -->|Xem đơn đã thanh toán| C["Tra cứu thông tin giao dịch"]
-```
+![Quản lý thanh toán](docs/images/use-case-thanh-toan.svg)
 
 **UC6 · Đánh giá**
 
-```mermaid
-flowchart LR
-    K(["Khách hàng"]) -->|Chia sẻ nhận xét| A["Đánh giá sản phẩm"]
-    K -->|Trao đổi trên bài viết| B["Bình luận"]
-    N(["Nhân viên và quản trị viên"]) -->|Xử lý phản hồi| C["Phản hồi hoặc quản lý bình luận"]
-```
+![Đánh giá và bình luận](docs/images/use-case-danh-gia.svg)
 
 **UC7 · Quản lý bài đăng**
 
-```mermaid
-flowchart LR
-    K(["Khách hàng"]) -->|Đọc nội dung| A["Xem danh sách và chi tiết bài viết"]
-    Q(["Quản trị viên"]) -->|Biên tập nội dung| B["Thêm, sửa hoặc xóa bài viết"]
-    Q -->|Phân loại bài viết| C["Quản lý chủ đề"]
-```
+![Quản lý bài đăng](docs/images/use-case-bai-dang.svg)
 
 ### 1.3.4. Domain driven design
 
 Mô hình miền biểu diễn các quan hệ từ sản phẩm và biến thể đến giỏ hàng, chi tiết đơn hàng và thanh toán. Miền hỗ trợ gồm người dùng, voucher, đánh giá, bài viết và nhập hàng.
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 flowchart TD
-    A["Danh mục sản phẩm"] -->|Cung cấp biến thể cho| B["Giỏ hàng"]
-    B -->|Chuyển mục đã chọn thành| C["Đơn hàng"]
-    D["Tài khoản và địa chỉ"] -->|Xác định người mua và nơi giao| C
-    E["Voucher"] -->|Áp dụng ưu đãi cho| C
-    C -->|Ghi nhận kết quả| F["Thanh toán"]
-    C -->|Theo dõi giao nhận| G["Vận chuyển"]
-    H["Phiếu nhập"] -->|Ghi nhận hàng nhập cho| A
+    subgraph U["Tài khoản và truy cập"]
+        A["Người dùng"]
+        B["Địa chỉ nhận hàng"]
+        A -->|Lưu| B
+    end
+    subgraph P["Danh mục và kho"]
+        C["Sản phẩm theo mẫu và kích cỡ"]
+        D["Phiếu nhập"]
+        D -->|Ghi nhận hàng nhập| C
+    end
+    subgraph M["Giỏ hàng và đặt hàng"]
+        E["Giỏ hàng"]
+        F["Đơn hàng"]
+        E -->|Chuyển mục đã chọn| F
+    end
+    subgraph O["Thanh toán và giao hàng"]
+        G["Voucher"]
+        H["Giao dịch"]
+        I["Vận đơn"]
+    end
+    C -->|Được chọn trong| E
+    B -->|Dùng khi đặt| F
+    G -->|Giảm giá cho| F
+    F -->|Ghi nhận| H
+    F -->|Theo dõi| I
+    style U fill:#e8f2fb,stroke:#8daac2
+    style P fill:#eaf4e9,stroke:#8eaa91
+    style M fill:#fcf3d7,stroke:#b7a068
+    style O fill:#f7e8ee,stroke:#ba93a5
 ```
 
 ### 1.3.5. Data model
@@ -254,20 +243,26 @@ flowchart TD
 **Mô hình thực thể kết hợp mức khái niệm**
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 flowchart TD
-    A["Người dùng"] -->|Lưu nhiều| B["Địa chỉ"]
-    A -->|Có các mục| C["Giỏ hàng"]
-    B -->|Dùng giao cho| D["Đơn hàng"]
-    D -->|Gồm nhiều| E["Chi tiết đơn hàng"]
-    F["Sản phẩm"] -->|Có các biến thể| G["Biến thể theo kích cỡ"]
-    G -->|Được chọn trong| C
-    G -->|Được ghi trong| E
-    H["Voucher"] -->|Có thể áp dụng cho| D
+    U["Người dùng"] ---|1| R1{"Lưu"}
+    R1 ---|N| A["Địa chỉ"]
+    A ---|1| R2{"Dùng cho"}
+    R2 ---|N| O["Đơn hàng"]
+    O ---|1| R3{"Gồm"}
+    R3 ---|N| I["Chi tiết đơn"]
+    P["Sản phẩm"] ---|1| R4{"Có"}
+    R4 ---|N| Z["Biến thể theo kích cỡ"]
+    Z ---|1| R5{"Được đặt mua trong"}
+    R5 ---|N| I
+    V["Voucher"] ---|0 hoặc 1| R6{"Giảm giá cho"}
+    R6 ---|N| O
 ```
 
 **Mô hình thực thể kết hợp mức logic**
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 erDiagram
     direction TB
     User ||..o{ AddressUser : "lưu địa chỉ"
@@ -313,10 +308,19 @@ erDiagram
 React chạy trong trình duyệt và gọi API Express. Ở backend, yêu cầu đi qua route, controller và service trước khi truy cập MySQL qua Sequelize.
 
 ```mermaid
-flowchart LR
-    A(["Người dùng"]) -->|Mở website| B["React"]
-    B <-->|Yêu cầu HTTP và phản hồi JSON| C["Express"]
-    C -->|Đọc ghi qua Sequelize| D[("MySQL")]
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
+flowchart TD
+    U(["Người dùng"]) -->|Truy cập| F["Giao diện React"]
+    F -->|Gửi yêu cầu HTTP| R
+    subgraph A["Máy chủ Express"]
+        direction LR
+        R["Router và middleware"]
+        C["Controller"]
+        S["Service"]
+        R -->|Chuyển yêu cầu| C
+        C -->|Gọi nghiệp vụ| S
+    end
+    S -->|Đọc ghi qua Sequelize| D[("MySQL")]
 ```
 
 ```text
@@ -341,6 +345,7 @@ docs/                   Tài liệu và hình minh họa
 **C1 · System Context**
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 flowchart TD
     K(["Khách hàng"]) -->|Duyệt, mua hàng và theo dõi đơn| S["Fashion Store"]
     Q(["Nhân viên và quản trị viên"]) -->|Quản lý hàng hóa và đơn hàng| S
@@ -353,12 +358,18 @@ flowchart TD
 **C2 · Container**
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 flowchart TD
-    U(["Người dùng"]) -->|Sử dụng trình duyệt| F["Ứng dụng React"]
-    F -->|Gọi API qua HTTP| B["Máy chủ Node.js và Express"]
-    F <-->|Gửi và nhận sự kiện trò chuyện| S["Socket.IO"]
-    B -->|Truy vấn bằng Sequelize| D[("MySQL")]
-    B <-->|Trao đổi dữ liệu thanh toán| P["PayPal và VNPAY"]
+    U(["Người dùng"]) -->|Sử dụng trình duyệt| F
+    subgraph STORE["Hệ thống Fashion Store"]
+        F["Ứng dụng web React"]
+        B["API Node.js và Express"]
+        D[("Cơ sở dữ liệu MySQL")]
+        F -->|Gọi REST API| B
+        F <-->|Trao đổi tin nhắn qua Socket.IO| B
+        B -->|Truy vấn bằng Sequelize| D
+    end
+    B <-->|Trao đổi thông tin giao dịch| P["PayPal và VNPAY"]
     F -->|Lấy thông tin giao hàng| G["GHN"]
     G -->|Gửi webhook| B
 ```
@@ -366,33 +377,37 @@ flowchart TD
 **C3 · Component**
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 flowchart TD
-    P["Trang và thành phần React"] -->|Yêu cầu dữ liệu| A["Module gọi API trên frontend"]
-    A -->|Gửi HTTP| R["Router Express"]
-    R -->|Xác thực tuyến yêu cầu token| M["Middleware JWT"]
-    M -->|Cho phép yêu cầu hợp lệ| C["Controller"]
-    R -->|Chuyển tiếp tuyến công khai| C
-    C -->|Gọi nghiệp vụ| S["Service"]
-    S -->|Đọc và ghi model| O["Sequelize"]
-    O -->|Truy vấn| D[("MySQL")]
+    subgraph FRONTEND["Ứng dụng web React"]
+        P["Trang khách hàng và trang quản trị"]
+        A["Module gọi API"]
+        P -->|Yêu cầu dữ liệu| A
+    end
+    subgraph BACKEND["API Express"]
+        R["Router"]
+        M["Middleware JWT"]
+        C["Controller"]
+        S["Service"]
+        O["Model Sequelize"]
+        R -->|Tuyến cần token| M
+        M -->|Cho phép truy cập| C
+        R -->|Tuyến công khai| C
+        C -->|Gọi nghiệp vụ| S
+        S -->|Dùng model| O
+    end
+    A -->|Gửi HTTP| R
+    O -->|Đọc và ghi| D[("MySQL")]
 ```
 
 **C4 · Code**
 
-```mermaid
-flowchart TD
-    A["OrderHomePage.js"] -->|Gọi hàm đặt hàng| B["orderService.js · frontend"]
-    B -->|Gửi yêu cầu tạo đơn| C["orderRoutes.js"]
-    C -->|Xác thực và chuyển yêu cầu| D["orderController.js"]
-    D -->|Chuyển địa chỉ và danh sách hàng| E["orderService.js · backend"]
-    E -->|Lưu đơn và các dòng hàng| F["OrderProduct và OrderDetail"]
-    E -->|Dọn giỏ sau khi tạo đơn| G["ShopCart"]
-    E -->|Đánh dấu voucher đã dùng| H["VoucherUsed"]
-```
+![Sơ đồ mức mã nguồn cho luồng đặt hàng](docs/images/c4-code.svg)
 
 **Luồng giao tiếp giữa các thành phần**
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 flowchart TD
     F["Trình duyệt"] -->|Gửi dữ liệu JSON qua HTTP| A["Express API"]
     A -->|Trao đổi dữ liệu qua SQL| D[("MySQL")]
@@ -405,44 +420,37 @@ flowchart TD
 
 ### 1.4.3. Sơ đồ trình tự (Sequence)
 
-Mũi tên liền biểu thị yêu cầu hoặc thao tác. Mũi tên nét đứt biểu thị dữ liệu hoặc kết quả trả về. Mỗi sơ đồ tập trung vào một luồng chính trong mã nguồn.
+Mũi tên liền biểu thị yêu cầu hoặc thao tác. Mũi tên nét đứt biểu thị dữ liệu hoặc kết quả trả về. Màu tím nhạt chỉ người thao tác, xanh lam chỉ giao diện, xanh lục chỉ máy chủ và dữ liệu, vàng chỉ cổng thanh toán.
 
 #### Quản lý sản phẩm
 
 ```mermaid
-%%{init: {"sequence":{"width":105,"actorMargin":28,"mirrorActors":false,"wrap":true}}}%%
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"},"actorBkg":"#edf5fe","actorBorder":"#5d8eb7","actorTextColor":"#173552","actorLineColor":"#95aabd","signalColor":"#345675","signalTextColor":"#173552","labelBoxBkgColor":"#ffedc5","labelBoxBorderColor":"#c49d55","labelTextColor":"#523a16","loopTextColor":"#294b6b","activationBkgColor":"#e5f4e9","activationBorderColor":"#7f9d86","sequenceNumberColor":"#ffffff"},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false},"sequence":{"width":126,"height":32,"actorMargin":33,"messageMargin":21,"boxMargin":8,"boxTextMargin":5,"diagramMarginY":9,"mirrorActors":false,"wrap":false,"actorFontSize":14,"messageFontSize":14,"noteFontSize":13}}}%%
 sequenceDiagram
-    actor U as Người dùng
-    participant F as Giao diện React
-    participant A as API sản phẩm
-    participant S as Dịch vụ sản phẩm
-    participant D as MySQL
-    U->>F: Mở cửa hàng, tìm hoặc lọc sản phẩm
-    F->>A: Yêu cầu danh sách theo bộ lọc
-    A->>S: Chuyển tiêu chí và phân trang
-    S->>D: Đọc sản phẩm và dữ liệu liên quan
-    D-->>S: Trả dữ liệu danh mục
-    S-->>A: Trả danh sách và số lượng
-    A-->>F: Trả dữ liệu sản phẩm
-    F-->>U: Hiển thị kết quả
-    U->>F: Mở một sản phẩm
-    F->>A: Yêu cầu chi tiết theo mã
-    A->>S: Tra thông tin sản phẩm
-    S->>D: Đọc mẫu, kích cỡ và hình ảnh
-    D-->>S: Trả dữ liệu chi tiết
-    S-->>A: Trả thông tin hiển thị
+    box rgb(243,236,252) Người thao tác
+        participant K as Người dùng
+    end
+    box rgb(232,243,255) Giao diện
+        participant F as React
+    end
+    box rgb(232,249,239) Máy chủ
+        participant A as API sản phẩm
+        participant D as MySQL
+    end
+    K->>F: Lọc hoặc tìm sản phẩm
+    F->>A: Gửi bộ lọc và trang
+    A->>D: Đọc danh mục
+    D-->>A: Trả sản phẩm phù hợp
+    A-->>F: Trả danh sách và số lượng
+    K->>F: Mở chi tiết sản phẩm
+    F->>A: Gửi mã sản phẩm
+    A->>D: Đọc mẫu, cỡ và ảnh
     A-->>F: Trả chi tiết sản phẩm
-    F-->>U: Hiển thị trang chi tiết
-    opt Nhân viên hoặc quản trị viên sửa sản phẩm
-        U->>F: Lưu thay đổi
-        F->>A: Gửi thông tin kèm JWT
-        A->>A: Xác thực quyền quản lý sản phẩm
-        A->>S: Cập nhật thông tin
-        S->>D: Lưu sản phẩm
-        D-->>S: Trả kết quả lưu
-        S-->>A: Trả trạng thái cập nhật
-        A-->>F: Trả kết quả
-        F-->>U: Thông báo kết quả cập nhật
+    opt Nhân viên hoặc quản trị viên
+        K->>F: Lưu thay đổi sản phẩm
+        F->>A: Gửi thay đổi kèm JWT
+        A->>D: Lưu sau khi kiểm tra quyền
+        A-->>F: Trả kết quả cập nhật
     end
 ```
 
@@ -451,35 +459,31 @@ sequenceDiagram
 #### Quản lý giỏ hàng
 
 ```mermaid
-%%{init: {"sequence":{"width":105,"actorMargin":28,"mirrorActors":false,"wrap":true}}}%%
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"},"actorBkg":"#edf5fe","actorBorder":"#5d8eb7","actorTextColor":"#173552","actorLineColor":"#95aabd","signalColor":"#345675","signalTextColor":"#173552","labelBoxBkgColor":"#ffedc5","labelBoxBorderColor":"#c49d55","labelTextColor":"#523a16","loopTextColor":"#294b6b","activationBkgColor":"#e5f4e9","activationBorderColor":"#7f9d86","sequenceNumberColor":"#ffffff"},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false},"sequence":{"width":126,"height":32,"actorMargin":33,"messageMargin":21,"boxMargin":8,"boxTextMargin":5,"diagramMarginY":9,"mirrorActors":false,"wrap":false,"actorFontSize":14,"messageFontSize":14,"noteFontSize":13}}}%%
 sequenceDiagram
-    actor K as Khách hàng
-    participant F as Giao diện giỏ hàng
-    participant A as API giỏ hàng
-    participant S as Dịch vụ giỏ hàng
-    participant D as MySQL
-    K->>F: Chọn biến thể và số lượng
-    F->>A: Thêm mục hoặc đổi số lượng kèm JWT
-    A->>A: Xác thực người dùng
-    A->>S: Chuyển thông tin mục giỏ
-    S->>D: Đọc mục, phiếu nhập và đơn hàng
-    D-->>S: Trả dữ liệu tính tồn kho
-    alt Số lượng vượt tồn kho
-        S-->>A: Trả số lượng còn lại
-        A-->>F: Trả lỗi nghiệp vụ
-        F-->>K: Hiển thị thông báo hết số lượng
-    else Còn đủ hàng
-        S->>D: Thêm mục hoặc lưu số lượng mới
-        D-->>S: Xác nhận lưu
-        S-->>A: Trả kết quả thành công
-        A-->>F: Xác nhận đã cập nhật
-        F->>A: Yêu cầu danh sách giỏ hàng
-        A->>S: Đọc giỏ đang hoạt động
-        S->>D: Đọc mục và chi tiết sản phẩm
-        D-->>S: Trả dữ liệu các mục
-        S-->>A: Trả danh sách giỏ hàng
-        A-->>F: Trả giỏ hàng đã cập nhật
-        F-->>K: Hiển thị các mục và tổng tiền
+    box rgb(243,236,252) Người thao tác
+        participant K as Khách hàng
+    end
+    box rgb(232,243,255) Giao diện
+        participant F as Trang giỏ hàng
+    end
+    box rgb(232,249,239) Máy chủ
+        participant A as API giỏ hàng
+        participant D as MySQL
+    end
+    K->>F: Chọn mẫu và số lượng
+    F->>A: Thêm hoặc sửa mục kèm JWT
+    A->>D: Đọc mục và dữ liệu tồn
+    D-->>A: Trả dữ liệu tính tồn
+    alt Vượt tồn kho
+        A-->>F: Báo số lượng còn lại
+    else Đủ tồn kho
+        A->>D: Lưu mục giỏ
+        A-->>F: Xác nhận cập nhật
+        F->>A: Tải lại giỏ hàng
+        A->>D: Đọc mục và chi tiết
+        A-->>F: Trả giỏ đã cập nhật
+        F-->>K: Hiện mục và tổng tiền
     end
 ```
 
@@ -488,29 +492,34 @@ sequenceDiagram
 #### Quản lý thanh toán qua VNPAY
 
 ```mermaid
-%%{init: {"sequence":{"width":105,"actorMargin":28,"mirrorActors":false,"wrap":true}}}%%
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"},"actorBkg":"#edf5fe","actorBorder":"#5d8eb7","actorTextColor":"#173552","actorLineColor":"#95aabd","signalColor":"#345675","signalTextColor":"#173552","labelBoxBkgColor":"#ffedc5","labelBoxBorderColor":"#c49d55","labelTextColor":"#523a16","loopTextColor":"#294b6b","activationBkgColor":"#e5f4e9","activationBorderColor":"#7f9d86","sequenceNumberColor":"#ffffff"},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false},"sequence":{"width":126,"height":32,"actorMargin":33,"messageMargin":21,"boxMargin":8,"boxTextMargin":5,"diagramMarginY":9,"mirrorActors":false,"wrap":false,"actorFontSize":14,"messageFontSize":14,"noteFontSize":13}}}%%
 sequenceDiagram
-    actor K as Khách hàng
-    participant F as Giao diện thanh toán
-    participant A as API đơn hàng
-    participant V as Cổng VNPAY
-    participant D as MySQL
-    K->>F: Chọn thanh toán qua VNPAY
-    F->>A: Yêu cầu liên kết thanh toán kèm JWT
-    A->>A: Tạo và ký tham số giao dịch
+    box rgb(243,236,252) Người thao tác
+        participant K as Khách hàng
+    end
+    box rgb(232,243,255) Giao diện
+        participant F as Trang thanh toán
+    end
+    box rgb(232,249,239) Máy chủ
+        participant A as API đơn hàng
+        participant D as MySQL
+    end
+    box rgb(255,244,219) Cổng thanh toán
+        participant V as VNPAY
+    end
+    K->>F: Chọn VNPAY
+    F->>A: Xin liên kết thanh toán
     A-->>F: Trả liên kết đã ký
-    F->>F: Lưu tạm thông tin đặt hàng
-    F->>V: Chuyển hướng sang cổng thanh toán
-    K->>V: Thao tác thanh toán
-    V-->>F: Đưa trình duyệt về trang kết quả
-    F->>A: Gửi tham số kết quả để xác minh chữ ký
-    A-->>F: Trả kết quả xác minh
-    alt Chữ ký hợp lệ và còn dữ liệu đặt hàng
-        F->>A: Gửi yêu cầu ghi nhận đơn đã thanh toán
-        A->>D: Lưu đơn, chi tiết và dữ liệu giao dịch
-        D-->>A: Xác nhận lưu
+    F->>F: Lưu tạm dữ liệu đặt hàng
+    F->>V: Chuyển sang VNPAY
+    K->>V: Xác nhận thanh toán
+    V-->>F: Chuyển về trang kết quả
+    F->>A: Gửi tham số xác minh
+    A-->>F: Trả kết quả kiểm tra chữ ký
+    alt Chữ ký hợp lệ, còn dữ liệu đặt hàng
+        F->>A: Yêu cầu ghi nhận đơn
+        A->>D: Lưu đơn và dữ liệu giao dịch
         A-->>F: Trả kết quả tạo đơn
-        F-->>K: Thông báo và mở danh sách đơn
     else Xác minh không đạt
         F->>F: Dừng bước tạo đơn
     end
@@ -521,32 +530,29 @@ sequenceDiagram
 #### Quản lý đơn hàng
 
 ```mermaid
-%%{init: {"sequence":{"width":105,"actorMargin":28,"mirrorActors":false,"wrap":true}}}%%
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"},"actorBkg":"#edf5fe","actorBorder":"#5d8eb7","actorTextColor":"#173552","actorLineColor":"#95aabd","signalColor":"#345675","signalTextColor":"#173552","labelBoxBkgColor":"#ffedc5","labelBoxBorderColor":"#c49d55","labelTextColor":"#523a16","loopTextColor":"#294b6b","activationBkgColor":"#e5f4e9","activationBorderColor":"#7f9d86","sequenceNumberColor":"#ffffff"},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false},"sequence":{"width":126,"height":32,"actorMargin":33,"messageMargin":21,"boxMargin":8,"boxTextMargin":5,"diagramMarginY":9,"mirrorActors":false,"wrap":false,"actorFontSize":14,"messageFontSize":14,"noteFontSize":13}}}%%
 sequenceDiagram
-    actor K as Khách hàng
-    participant F as Giao diện React
-    participant A as API đơn hàng
-    participant S as Dịch vụ đơn hàng
-    participant D as MySQL
-    K->>F: Xác nhận đơn thanh toán khi nhận hàng
-    F->>A: Gửi địa chỉ, phí giao và dòng hàng
-    A->>A: Xác thực JWT và lấy mã người dùng
-    A->>S: Chuyển dữ liệu tạo đơn
-    S->>D: Tạo đơn trạng thái S3 và lưu chi tiết
-    D-->>S: Trả kết quả ghi đơn
-    S->>D: Dọn giỏ và ghi lượt dùng voucher nếu có
-    D-->>S: Xác nhận cập nhật
-    S-->>A: Trả kết quả đặt hàng
+    box rgb(243,236,252) Người thao tác
+        participant K as Khách hàng
+    end
+    box rgb(232,243,255) Giao diện
+        participant F as Trang đặt hàng
+    end
+    box rgb(232,249,239) Máy chủ
+        participant A as API đơn hàng
+        participant D as MySQL
+    end
+    K->>F: Xác nhận đơn COD
+    F->>A: Gửi địa chỉ, phí giao và giỏ
+    A->>A: Xác thực JWT
+    A->>D: Lưu đơn S3 và chi tiết
+    A->>D: Dọn giỏ và ghi lượt voucher
     A-->>F: Xác nhận đã tạo đơn
-    F-->>K: Thông báo và mở đơn mua
-    K->>F: Xem danh sách đơn của mình
-    F->>A: Yêu cầu danh sách theo người dùng
-    A->>S: Tải lịch sử đơn hàng
-    S->>D: Đọc đơn và dữ liệu liên quan
-    D-->>S: Trả lịch sử đơn
-    S-->>A: Trả các đơn đã mua
-    A-->>F: Trả danh sách để hiển thị
-    F-->>K: Hiển thị đơn và trạng thái
+    F-->>K: Mở trang đơn mua
+    K->>F: Xem lịch sử đơn
+    F->>A: Xin danh sách đơn
+    A->>D: Đọc đơn của người mua
+    A-->>F: Trả các đơn và trạng thái
 ```
 
 [Mã trang đặt hàng](eCommerce_Reactjs/src/container/Order/OrderHomePage.js) · [Mã route đơn hàng](ecomAPI/src/route/orderRoutes.js)
@@ -554,30 +560,28 @@ sequenceDiagram
 #### Quản lý sổ địa chỉ
 
 ```mermaid
-%%{init: {"sequence":{"width":105,"actorMargin":28,"mirrorActors":false,"wrap":true}}}%%
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"},"actorBkg":"#edf5fe","actorBorder":"#5d8eb7","actorTextColor":"#173552","actorLineColor":"#95aabd","signalColor":"#345675","signalTextColor":"#173552","labelBoxBkgColor":"#ffedc5","labelBoxBorderColor":"#c49d55","labelTextColor":"#523a16","loopTextColor":"#294b6b","activationBkgColor":"#e5f4e9","activationBorderColor":"#7f9d86","sequenceNumberColor":"#ffffff"},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false},"sequence":{"width":126,"height":32,"actorMargin":33,"messageMargin":21,"boxMargin":8,"boxTextMargin":5,"diagramMarginY":9,"mirrorActors":false,"wrap":false,"actorFontSize":14,"messageFontSize":14,"noteFontSize":13}}}%%
 sequenceDiagram
-    actor K as Khách hàng
-    participant F as Giao diện địa chỉ
-    participant A as API địa chỉ
-    participant S as Dịch vụ địa chỉ
-    participant D as MySQL
-    K->>F: Mở danh sách địa chỉ
-    F->>A: Gửi yêu cầu theo người dùng kèm JWT
+    box rgb(243,236,252) Người thao tác
+        participant K as Khách hàng
+    end
+    box rgb(232,243,255) Giao diện
+        participant F as Sổ địa chỉ
+    end
+    box rgb(232,249,239) Máy chủ
+        participant A as API địa chỉ
+        participant D as MySQL
+    end
+    K->>F: Mở sổ địa chỉ
+    F->>A: Xin danh sách kèm JWT
+    A->>D: Đọc địa chỉ theo người dùng
+    A-->>F: Trả danh sách đã lưu
+    K->>F: Thêm, sửa hoặc xóa
+    F->>A: Gửi thao tác đã chọn
     A->>A: Xác thực người dùng
-    A->>S: Yêu cầu đọc danh sách
-    S->>D: Truy vấn địa chỉ theo mã người dùng
-    D-->>S: Trả các địa chỉ đã lưu
-    S-->>A: Trả danh sách địa chỉ
-    A-->>F: Trả dữ liệu
-    F-->>K: Hiển thị danh sách
-    K->>F: Lưu địa chỉ mới, sửa hoặc xóa địa chỉ
-    F->>A: Gửi thao tác đã chọn kèm JWT
-    A->>S: Chuyển thao tác tạo, sửa hoặc xóa
-    S->>D: Ghi thay đổi địa chỉ
-    D-->>S: Trả kết quả ghi
-    S-->>A: Trả kết quả thao tác
-    A-->>F: Trả phản hồi
-    F-->>K: Cập nhật danh sách hoặc hiển thị lỗi
+    A->>D: Ghi thay đổi địa chỉ
+    A-->>F: Trả kết quả thao tác
+    F-->>K: Cập nhật danh sách
 ```
 
 [Mã giao diện sổ địa chỉ](eCommerce_Reactjs/src/container/User/AddressUser.js) · [Dịch vụ địa chỉ](ecomAPI/src/services/addressUserService.js)
@@ -585,31 +589,31 @@ sequenceDiagram
 #### Kiểm soát truy cập
 
 ```mermaid
-%%{init: {"sequence":{"width":105,"actorMargin":28,"mirrorActors":false,"wrap":true}}}%%
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"},"actorBkg":"#edf5fe","actorBorder":"#5d8eb7","actorTextColor":"#173552","actorLineColor":"#95aabd","signalColor":"#345675","signalTextColor":"#173552","labelBoxBkgColor":"#ffedc5","labelBoxBorderColor":"#c49d55","labelTextColor":"#523a16","loopTextColor":"#294b6b","activationBkgColor":"#e5f4e9","activationBorderColor":"#7f9d86","sequenceNumberColor":"#ffffff"},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false},"sequence":{"width":126,"height":32,"actorMargin":33,"messageMargin":21,"boxMargin":8,"boxTextMargin":5,"diagramMarginY":9,"mirrorActors":false,"wrap":false,"actorFontSize":14,"messageFontSize":14,"noteFontSize":13}}}%%
 sequenceDiagram
-    actor U as Người dùng
-    participant F as Giao diện React
-    participant A as API Express
-    participant S as Dịch vụ tài khoản
-    participant D as MySQL
+    box rgb(243,236,252) Người thao tác
+        participant U as Người dùng
+    end
+    box rgb(232,243,255) Giao diện
+        participant F as Trang đăng nhập
+    end
+    box rgb(232,249,239) Máy chủ
+        participant A as API Express
+        participant D as MySQL
+    end
     U->>F: Nhập email và mật khẩu
     F->>A: Gửi thông tin đăng nhập
-    A->>S: Yêu cầu xác thực tài khoản
-    S->>D: Tra tài khoản đang hoạt động
-    D-->>S: Trả dữ liệu tài khoản
-    S->>S: So sánh mật khẩu bằng bcrypt
+    A->>D: Tra tài khoản hoạt động
+    D-->>A: Trả thông tin tài khoản
+    A->>A: So sánh mật khẩu
     alt Thông tin hợp lệ
-        S-->>A: Trả thông tin đã lọc và JWT
-        A-->>F: Trả kết quả đăng nhập
-        F->>F: Lưu phiên và điều hướng theo vai trò
-        F-->>U: Hiển thị cửa hàng hoặc khu vực quản trị
-        F->>A: Gọi tuyến bảo vệ kèm JWT
-        A->>A: Kiểm tra token và quyền của tuyến
-        A-->>F: Trả dữ liệu hoặc từ chối yêu cầu
-    else Tài khoản hoặc mật khẩu không hợp lệ
-        S-->>A: Trả lỗi đăng nhập
-        A-->>F: Trả thông báo lỗi
-        F-->>U: Hiển thị lỗi đăng nhập
+        A-->>F: Trả hồ sơ và JWT
+        F-->>U: Mở trang theo vai trò
+        F->>A: Gọi API bảo vệ kèm JWT
+        A-->>F: Trả dữ liệu theo quyền
+    else Thông tin không hợp lệ
+        A-->>F: Trả lỗi đăng nhập
+        F-->>U: Hiện thông báo lỗi
     end
 ```
 
@@ -618,6 +622,7 @@ sequenceDiagram
 ### 1.4.4. Sơ đồ triển khai
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 flowchart TD
     U(["Trình duyệt trên máy người dùng"])
     subgraph DC["Docker Compose trên máy cục bộ"]
@@ -706,36 +711,13 @@ Nhóm ưu tiên chức năng theo rủi ro nghiệp vụ. Thanh toán, số lư�
 | Hệ thống | Cypress kiểm tra luồng qua trình duyệt. Smoke test giả lập API và workflow thủ công có bài chạy với backend thật. |
 | Chấp nhận | Duyệt các luồng mua hàng và quản trị theo tiêu chí nghiệp vụ. |
 
-```mermaid
-flowchart TD
-    A["Kiểm thử thủ công và khám phá · 10%"]
-    B["Kiểm thử đầu cuối · 20%"]
-    C["Kiểm thử tích hợp · 30%"]
-    D["Kiểm thử đơn vị · 40%"]
-    A ~~~ B
-    B ~~~ C
-    C ~~~ D
-```
+![Kim tự tháp kiểm thử mô phỏng hình trong báo cáo](docs/images/kim-tu-thap-kiem-thu.svg)
 
 ## 3. Thiết kế kiểm thử
 
 ### 3.1. Quy trình thiết kế kiểm thử theo V-Model
 
-```mermaid
-flowchart TD
-    A["Phân tích yêu cầu"] -->|Đặc tả nghiệp vụ| B["Thiết kế hệ thống"]
-    B -->|Đặc tả thành phần| C["Thiết kế kiến trúc"]
-    C -->|Đặc tả module| D["Thiết kế module"]
-    D -->|Triển khai| I["Viết mã"]
-    I -->|Thực thi kiểm thử| T1["Kiểm thử đơn vị"]
-    T1 -->|Ghép thành phần| T2["Kiểm thử tích hợp"]
-    T2 -->|Kiểm tra luồng hoàn chỉnh| T3["Kiểm thử hệ thống"]
-    T3 -->|Đối chiếu tiêu chí nghiệp vụ| T4["Kiểm thử chấp nhận"]
-    D -.->|Đối chiếu module| T1
-    C -.->|Đối chiếu kiến trúc| T2
-    B -.->|Đối chiếu thiết kế hệ thống| T3
-    A -.->|Đối chiếu yêu cầu| T4
-```
+![Mô hình V trình bày theo hình trong báo cáo](docs/images/v-model.svg)
 
 ### 3.1.1. Phân tích yêu cầu
 
@@ -785,6 +767,7 @@ Thực thi các luồng người dùng qua trình duyệt bằng Cypress.
 Báo cáo minh họa cách phân tích đồ thị dòng điều khiển của phép tính tổng đơn có voucher. Các trường hợp mẫu gồm danh sách rỗng, đơn không có voucher, giảm theo phần trăm và giảm số tiền cố định.
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 flowchart TD
     A(["Bắt đầu"]) -->|Nhận danh sách hàng| B{"Danh sách rỗng?"}
     B -->|Có| C["Trả lỗi đầu vào"]
@@ -823,6 +806,7 @@ Nhóm kiểm tra giao diện, trạng thái lỗi, điều hướng và các bư
 - [E2E với backend thật](.github/workflows/e2e-real-backend.yml) chạy theo yêu cầu với Docker Compose và Cypress.
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 flowchart TD
     A["Cài dependency"] -->|Cài thành công| B["Chạy unit test"]
     B -->|Unit test đạt| C["Chờ frontend trả HTTP"]
@@ -832,6 +816,7 @@ flowchart TD
 ```
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 flowchart TD
     A["Chuẩn bị MySQL và nạp ecom.sql"] -->|Cơ sở dữ liệu sẵn sàng| B["Chạy Jest unit và integration"]
     B -->|Hoàn tất các nhóm test| C["Chạy kiểm thử MySQL thực"]
@@ -863,6 +848,7 @@ Báo cáo đồ án ghi nhận **90 trường hợp kiểm thử** theo baseline
 Ảnh chụp kết quả Jest backend trong báo cáo ghi nhận **116 test**, gồm **109 đạt**, **0 thất bại** và **7 chưa chạy**. Bộ test Jest và baseline TC01–TC90 có cách đếm riêng.
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 pie showData
     title Kết quả Jest backend trong báo cáo
     "Đạt" : 109
@@ -885,6 +871,7 @@ Lần chạy trên `main` sau khi merge PR #10 đã hoàn tất thành công. Fr
 Báo cáo ghi nhận hai lỗi đã xử lý trong phạm vi đồ án, gồm một lỗi High và một lỗi Medium. Biểu đồ dưới đây phản ánh kỳ báo cáo.
 
 ```mermaid
+%%{init: {"theme":"base","fontFamily":"Arial, sans-serif","themeCSS":"svg{background:#ffffff;}","themeVariables":{"background":"#ffffff","primaryColor":"#ffffff","primaryTextColor":"#172438","primaryBorderColor":"#526278","secondaryColor":"#eaf1fa","tertiaryColor":"#f4f6f9","lineColor":"#536174","textColor":"#172438","clusterBkg":"#f6f8fb","clusterBorder":"#929db0","edgeLabelBackground":"#ffffff","pie1":"#eaa218","pie2":"#a5a8ae","pieOuterStrokeWidth":"0px","pieOpacity":"1","xyChart":{"plotColorPalette":"#747ce8","backgroundColor":"#ffffff","titleColor":"#172438","xAxisLabelColor":"#172438","yAxisLabelColor":"#172438"}},"flowchart":{"curve":"linear","nodeSpacing":31,"rankSpacing":32,"htmlLabels":false}}}%%
 xychart-beta
     title "Số lỗi theo mức độ nghiêm trọng"
     x-axis ["Nghiêm trọng", "Cao", "Trung bình", "Thấp"]

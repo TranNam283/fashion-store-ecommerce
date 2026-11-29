@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 406" role="img" aria-labelledby="v-title">
+  <title id="v-title">Mô hình V và các cấp độ kiểm thử</title>
+  <rect width="900" height="406" fill="#fff"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-weight="bold">
+    <text x="450" y="34" fill="#14273d" font-size="21">MÔ HÌNH V</text>
+    <g fill="#fff" stroke="#fff" stroke-width="2">
+      <path fill="#3c8bc6" d="M64 61h205l32 62H95zM631 61h205l-31 62H599z"/>
+      <path fill="#2875b0" d="M95 123h206l32 62H126zM599 123h206l-31 62H567z"/>
+      <path fill="#1f6299" d="M126 185h207l32 62H157zM567 185h207l-31 62H535z"/>
+      <path fill="#174c7d" d="M157 247h208l32 62H188zM535 247h208l-31 62H503z"/>
+      <path fill="#113859" d="M188 309h524l-31 62H219z"/>
+    </g>
+    <g fill="#fff" font-size="15.5">
+      <text x="182" y="98">Phân tích yêu cầu</text><text x="718" y="98">Kiểm thử chấp nhận</text>
+      <text x="214" y="160">Thiết kế hệ thống</text><text x="686" y="160">Kiểm thử hệ thống</text>
+      <text x="245" y="222">Thiết kế kiến trúc</text><text x="655" y="222">Kiểm thử tích hợp</text>
+      <text x="276" y="284">Thiết kế module</text><text x="624" y="284">Kiểm thử đơn vị</text>
+      <text x="450" y="347" font-size="17">Viết mã</text>
+    </g>
+    <g stroke="#4576a1" stroke-width="1.5" fill="none">
+      <path d="M316 102H582m-6 -4l6 4-6 4M347 164H551m-6 -4l6 4-6 4M378 226H520m-6 -4l6 4-6 4M409 288H489m-6 -4l6 4-6 4"/>
+    </g>
+    <g fill="#304a65" font-size="13" font-weight="normal">
+      <text x="449" y="94">Yêu cầu</text>
+      <text x="449" y="156">Đặc tả hệ thống</text>
+      <text x="449" y="218">Điểm tích hợp</text>
+      <text x="449" y="280">Logic module</text>
+    </g>
+  </g>
+</svg>
