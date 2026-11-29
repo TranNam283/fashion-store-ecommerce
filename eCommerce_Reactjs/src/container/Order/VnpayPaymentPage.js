@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation  } from 'react-router-dom';
 
-import {
-    paymentOrderVnpayService
-} from '../../services/userService';
+import { paymentOrderVnpayService } from '../../services/orderService';
 import './OrderHomePage.scss';
 
 function VnpayPaymentPage(props) {

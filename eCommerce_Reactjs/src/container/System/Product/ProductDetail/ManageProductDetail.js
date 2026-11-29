@@ -1,6 +1,6 @@
 import React from 'react';
 import { useCallback, useEffect, useState } from 'react';
-import { getAllProductDetailByIdService, DeleteProductDetailService } from '../../../../services/userService';
+import { getAllProductDetailByIdService, DeleteProductDetailService } from '../../../../services/productService';
 import { toast } from 'react-toastify';
 import { PAGINATION } from '../../../../utils/constant';
 import ReactPaginate from 'react-paginate';

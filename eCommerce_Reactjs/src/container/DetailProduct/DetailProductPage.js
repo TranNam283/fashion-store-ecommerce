@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from "react-router-dom";
-import { getDetailProductByIdService } from '../../services/userService';
+import { getDetailProductByIdService } from '../../services/productService';
 import InfoDetailProduct from '../../component/Product/InfoDetailProduct';
 import ProfileProduct from '../../component/Product/ProfileProduct';
 import ReviewProduct from '../../component/Product/ReviewProduct';

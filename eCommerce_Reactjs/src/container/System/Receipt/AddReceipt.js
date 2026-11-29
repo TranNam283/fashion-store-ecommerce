@@ -2,11 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-import {
-    createNewReceiptService,
-    getAllProductAdmin,
-    getAllSupplier
-} from '../../../services/userService';
+import { createNewReceiptService, getAllSupplier } from '../../../services/userService';
+import { getAllProductAdmin } from '../../../services/productService';
 
 const AddReceipt = () => {
     const [user, setUser] = useState({});

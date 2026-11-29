@@ -4,12 +4,11 @@ import { useSelector, useDispatch } from "react-redux";
 import {
   getAllAddressUserByUserIdService,
   createNewAddressUserrService,
-  createNewOrderService,
-  paymentOrderService,
   getExchangeRate,
   getVoucherWalletService,
   editAddressUserService,
 } from "../../services/userService";
+import { createNewOrderService, paymentOrderService } from "../../services/orderService";
 import "./OrderHomePage.scss";
 import AddressUsersModal from "../ShopCart/AdressUserModal";
 import { getItemCartStart } from "../../action/ShopCartAction";

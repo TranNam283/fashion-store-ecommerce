@@ -2,7 +2,7 @@ import React from 'react';
 import { useEffect, useState } from 'react';
 import { useFetchAllcode } from '../../../customize/fetch';
 import { Modal, ModalFooter, ModalBody, Button } from 'reactstrap';
-import { getProductDetailSizeByIdService } from '../../../../services/userService';
+import { getProductDetailSizeByIdService } from '../../../../services/productService';
 
 
 

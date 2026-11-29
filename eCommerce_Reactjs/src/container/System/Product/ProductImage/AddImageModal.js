@@ -5,7 +5,7 @@ import { toast } from 'react-toastify';
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
 import { Modal, ModalFooter, ModalBody, Button } from 'reactstrap';
-import { getProductDetailImageByIdService } from '../../../../services/userService';
+import { getProductDetailImageByIdService } from '../../../../services/productService';
 
 
 const AddImageModal = (props) => {

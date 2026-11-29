@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { getAllOrder } from '../../../services/userService';
+import { getAllOrder } from '../../../services/orderService';
 import moment from 'moment';
 import { PAGINATION } from '../../../utils/constant';
 import ReactPaginate from 'react-paginate';

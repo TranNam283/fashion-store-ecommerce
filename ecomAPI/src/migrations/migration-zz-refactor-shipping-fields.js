@@ -1,100 +1,81 @@
 "use strict";
 
-/**
- * Migration: Refactor GHN-specific fields to generic shippingData JSON
- *
- * This migration:
- * 1. Migrates existing GHN data (ghnDistrictId, ghnWardCode, ghnAddress) into shippingData JSON
- * 2. Removes the GHN-specific columns
- *
- * The shippingData JSON field supports multiple shipping providers:
- * - GHN: { provider: "GHN", districtId, wardCode, address, ... }
- * - GHTK: { provider: "GHTK", pickMoney, isFreeship, ... }
- * - ViettelPost: { provider: "ViettelPost", ... }
- */
+const table = "Orderproducts";
+const legacyFields = {
+  shippingProvider: "provider",
+  ghnDistrictId: "districtId",
+  ghnWardCode: "wardCode",
+  ghnAddress: "address",
+  shipCode: "shipCode",
+  shippingFee: "shippingFee",
+};
 
 module.exports = {
   up: async (queryInterface, Sequelize) => {
-    // Step 1: Migrate existing GHN data into shippingData JSON
+    const columns = await queryInterface.describeTable(table);
+    if (!columns.shippingData) {
+      await queryInterface.addColumn(table, "shippingData", {
+        type: Sequelize.JSON,
+        allowNull: true,
+      });
+    }
+
+    const existing = Object.keys(legacyFields).filter((column) => columns[column]);
+    if (!existing.length) {
+      return;
+    }
+
+    const hasLegacyData = existing.map((column) => `${column} IS NOT NULL`);
+    const hasGhnData = existing
+      .filter((column) => column.startsWith("ghn"))
+      .map((column) => `${column} IS NOT NULL`);
+    const defaultProvider = hasGhnData.length
+      ? `CASE WHEN ${hasGhnData.join(" OR ")} THEN 'GHN' ELSE 'internal' END`
+      : "'internal'";
+    const provider = columns.shippingProvider
+      ? `COALESCE(shippingProvider, ${defaultProvider})`
+      : defaultProvider;
+    const fields = [
+      `'provider', ${provider}`,
+      ...existing
+        .filter((column) => column !== "shippingProvider")
+        .map((column) => `'${legacyFields[column]}', ${column}`),
+    ];
     await queryInterface.sequelize.query(`
-      UPDATE Orderproducts 
-      SET shippingData = JSON_OBJECT(
-        'provider', COALESCE(shippingProvider, 'GHN'),
-        'districtId', ghnDistrictId,
-        'wardCode', ghnWardCode,
-        'address', ghnAddress,
-        'shipCode', shipCode,
-        'shippingFee', shippingFee,
-        'migratedAt', NOW()
-      )
-      WHERE (ghnDistrictId IS NOT NULL OR ghnWardCode IS NOT NULL OR ghnAddress IS NOT NULL)
-        AND shippingData IS NULL
+      UPDATE Orderproducts
+      SET shippingData = JSON_OBJECT(${fields.join(", ")}, 'migratedAt', NOW())
+      WHERE shippingData IS NULL AND (${hasLegacyData.join(" OR ")})
     `);
 
-    // Step 2: For orders that already have shippingProvider but no GHN fields
-    // Just update the shippingData with basic info
-    await queryInterface.sequelize.query(`
-      UPDATE Orderproducts 
-      SET shippingData = JSON_OBJECT(
-        'provider', COALESCE(shippingProvider, 'internal'),
-        'shipCode', shipCode,
-        'shippingFee', shippingFee,
-        'migratedAt', NOW()
-      )
-      WHERE shippingData IS NULL 
-        AND (shippingProvider IS NOT NULL OR shipCode IS NOT NULL OR shippingFee IS NOT NULL)
-    `);
-
-    // Step 3: Remove GHN-specific columns
-    await queryInterface.removeColumn("Orderproducts", "ghnDistrictId");
-    await queryInterface.removeColumn("Orderproducts", "ghnWardCode");
-    await queryInterface.removeColumn("Orderproducts", "ghnAddress");
-
-    // Step 4: Remove redundant columns (now stored in shippingData)
-    await queryInterface.removeColumn("Orderproducts", "shipCode");
-    await queryInterface.removeColumn("Orderproducts", "shippingProvider");
-    await queryInterface.removeColumn("Orderproducts", "shippingFee");
+    // Drop columns only after copying the legacy values.
+    for (const column of existing) {
+      await queryInterface.removeColumn(table, column);
+    }
   },
 
   down: async (queryInterface, Sequelize) => {
-    // Re-add the columns
-    await queryInterface.addColumn("Orderproducts", "shipCode", {
-      type: Sequelize.STRING,
-      allowNull: true,
-    });
-    await queryInterface.addColumn("Orderproducts", "shippingProvider", {
-      type: Sequelize.STRING,
-      allowNull: true,
-      defaultValue: "internal",
-    });
-    await queryInterface.addColumn("Orderproducts", "ghnDistrictId", {
-      type: Sequelize.INTEGER,
-      allowNull: true,
-    });
-    await queryInterface.addColumn("Orderproducts", "ghnWardCode", {
-      type: Sequelize.STRING,
-      allowNull: true,
-    });
-    await queryInterface.addColumn("Orderproducts", "ghnAddress", {
-      type: Sequelize.TEXT,
-      allowNull: true,
-    });
-    await queryInterface.addColumn("Orderproducts", "shippingFee", {
-      type: Sequelize.INTEGER,
-      allowNull: true,
-      defaultValue: 0,
-    });
+    const columns = await queryInterface.describeTable(table);
+    const types = {
+      shippingProvider: Sequelize.STRING,
+      ghnDistrictId: Sequelize.INTEGER,
+      ghnWardCode: Sequelize.STRING,
+      ghnAddress: Sequelize.TEXT,
+      shipCode: Sequelize.STRING,
+      shippingFee: Sequelize.INTEGER,
+    };
+    for (const [column, type] of Object.entries(types)) {
+      if (!columns[column]) {
+        await queryInterface.addColumn(table, column, { type, allowNull: true });
+      }
+    }
 
-    // Restore data from shippingData JSON back to columns
+    const assignments = Object.entries(legacyFields).map(
+      ([column, field]) =>
+        `${column} = NULLIF(JSON_UNQUOTE(JSON_EXTRACT(shippingData, '$.${field}')), 'null')`
+    );
     await queryInterface.sequelize.query(`
-      UPDATE Orderproducts 
-      SET 
-        shipCode = JSON_UNQUOTE(JSON_EXTRACT(shippingData, '$.shipCode')),
-        shippingProvider = JSON_UNQUOTE(JSON_EXTRACT(shippingData, '$.provider')),
-        ghnDistrictId = JSON_EXTRACT(shippingData, '$.districtId'),
-        ghnWardCode = JSON_UNQUOTE(JSON_EXTRACT(shippingData, '$.wardCode')),
-        ghnAddress = JSON_UNQUOTE(JSON_EXTRACT(shippingData, '$.address')),
-        shippingFee = JSON_EXTRACT(shippingData, '$.shippingFee')
+      UPDATE Orderproducts
+      SET ${assignments.join(", ")}
       WHERE shippingData IS NOT NULL
     `);
   },

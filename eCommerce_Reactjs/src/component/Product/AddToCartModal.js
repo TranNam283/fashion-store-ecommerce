@@ -3,7 +3,7 @@ import { Modal, ModalBody, ModalFooter, Button } from 'reactstrap';
 import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
 import { addItemCartStart } from '../../action/ShopCartAction';
-import { getDetailProductByIdService } from '../../services/userService';
+import { getDetailProductByIdService } from '../../services/productService';
 import CommonUtils from '../../utils/CommonUtils';
 import './AddToCartModal.scss';
 

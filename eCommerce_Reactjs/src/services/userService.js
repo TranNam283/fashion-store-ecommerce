@@ -81,114 +81,6 @@ const DeleteAllcodeService = (allcodeId) => {
     },
   });
 };
-//==================PRODUCT======================//
-const CreateNewProduct = (data) => {
-  return axios.post(`/api/create-new-product`, data);
-};
-const getAllProductUser = (data) => {
-  return axios.get(
-    `/api/get-all-product-user?limit=${data.limit}&offset=${
-      data.offset
-    }&sortPrice=${data.sortPrice}&sortName=${data.sortName}&categoryId=${
-      data.categoryId
-    }&brandId=${data.brandId}&keyword=${encodeURIComponent(data.keyword ?? "")}`
-  );
-};
-const getAllProductAdmin = (data) => {
-  return axios.get(
-    `/api/get-all-product-admin?limit=${data.limit}&offset=${
-      data.offset
-    }&sortPrice=${data.sortPrice}&sortName=${data.sortName}&categoryId=${
-      data.categoryId
-    }&brandId=${data.brandId}&keyword=${encodeURIComponent(data.keyword ?? "")}`
-  );
-};
-const getAllProductService = (data) => {
-  return axios.get(
-    `/api/get-all-product-admin?limit=${data.limit || ""}&offset=${
-      data.offset || ""
-    }&sortPrice=${data.sortPrice || ""}&sortName=${
-      data.sortName || ""
-    }&categoryId=${data.categoryId || ""}&brandId=${
-      data.brandId || ""
-    }&keyword=${data.keyword || ""}`
-  );
-};
-const handleBanProductService = (data) => {
-  return axios.post(`/api/unactive-product`, data);
-};
-const handleActiveProductService = (data) => {
-  return axios.post(`/api/active-product`, data);
-};
-const getDetailProductByIdService = (id) => {
-  return axios.get(`/api/get-detail-product-by-id?id=${id}`);
-};
-const UpdateProductService = (data) => {
-  return axios.put(`/api/update-product`, data);
-};
-const getAllProductDetailByIdService = (data) => {
-  return axios.get(
-    `/api/get-all-product-detail-by-id?id=${data.id}&limit=${data.limit}&offset=${data.offset}`
-  );
-};
-const getAllProductDetailImageByIdService = (data) => {
-  return axios.get(
-    `/api/get-all-product-detail-image-by-id?id=${data.id}&limit=${data.limit}&offset=${data.offset}`
-  );
-};
-const getAllProductDetailSizeByIdService = (data) => {
-  return axios.get(
-    `/api/get-all-product-detail-size-by-id?id=${data.id}&limit=${data.limit}&offset=${data.offset}`
-  );
-};
-const CreateNewProductDetailService = (data) => {
-  return axios.post(`/api/create-new-product-detail`, data);
-};
-const getProductDetailByIdService = (id) => {
-  return axios.get(`/api/get-product-detail-by-id?id=${id}`);
-};
-const UpdateProductDetailService = (data) => {
-  return axios.put(`/api/update-product-detail`, data);
-};
-const createNewProductImageService = (data) => {
-  return axios.post(`/api/create-product-detail-image`, data);
-};
-const getProductDetailImageByIdService = (id) => {
-  return axios.get(`/api/get-product-detail-image-by-id?id=${id}`);
-};
-const UpdateProductDetailImageService = (data) => {
-  return axios.put(`/api/update-product-detail-image`, data);
-};
-const DeleteProductDetailImageService = (data) => {
-  return axios.delete(`/api/delete-product-detail-image`, { data: data });
-};
-const DeleteProductDetailService = (data) => {
-  return axios.delete(`/api/delete-product-detail`, { data: data });
-};
-const createNewProductSizeService = (data) => {
-  return axios.post(`/api/create-product-detail-size`, data);
-};
-const getProductDetailSizeByIdService = (id) => {
-  return axios.get(`/api/get-detail-product-detail-size-by-id?id=${id}`);
-};
-const UpdateProductDetailSizeService = (data) => {
-  return axios.put(`/api/update-product-detail-size`, data);
-};
-const DeleteProductDetailSizeService = (data) => {
-  return axios.delete(`/api/delete-product-detail-size`, { data: data });
-};
-const getProductFeatureService = (limit) => {
-  return axios.get(`/api/get-product-feature?limit=${limit}`);
-};
-const getProductNewService = (limit) => {
-  return axios.get(`/api/get-product-new?limit=${limit}`);
-};
-const getProductShopcartService = (data) => {
-  return axios.get(
-    `/api/get-product-shopcart?userId=${data.userId}&limit=${data.limit}`
-  );
-};
-
 //===============BANNER======================//
 const createNewBannerService = (data) => {
   return axios.post(`/api/create-new-banner`, data);
@@ -247,47 +139,6 @@ const getAllShopCartByUserIdService = (id) => {
 };
 const deleteItemShopCartService = (data) => {
   return axios.delete(`/api/delete-item-shopcart`, { data: data });
-};
-//==========================ORDER====================//
-const createNewOrderService = (data) => {
-  return axios.post(`/api/create-new-order`, data);
-};
-const getAllOrder = (data) => {
-  return axios.get(
-    `/api/get-all-order?limit=${data.limit}&offset=${data.offset}&statusId=${data.statusId}`
-  );
-};
-const getDetailOrder = (id) => {
-  return axios.get(`/api/get-detail-order?id=${id}`);
-};
-const updateStatusOrderService = (data) => {
-  return axios.put(`/api/update-status-order`, data);
-};
-const updateShippingInfoService = (data) => {
-  return axios.put(`/api/update-shipping-info`, data);
-};
-
-const updateRefundStatusService = (data) => {
-  return axios.put(`/api/update-refund-status`, data);
-};
-
-const getAllOrdersByUser = (userId) => {
-  return axios.get(`/api/get-all-order-by-user?userId=${userId}`);
-};
-const paymentOrderService = (data) => {
-  return axios.post(`/api/payment-order`, data);
-};
-const paymentOrderSuccessService = (data) => {
-  return axios.post(`/api/payment-order-success`, data);
-};
-const paymentOrderVnpaySuccessService = (data) => {
-  return axios.post(`/api/payment-order-vnpay-success`, data);
-};
-const paymentOrderVnpayService = (data) => {
-  return axios.post(`/api/payment-order-vnpay`, data);
-};
-const confirmOrderVnpay = (data) => {
-  return axios.post(`/api/vnpay_return`, data);
 };
 //=========================ADDRESS USER==============//
 const createNewAddressUserrService = (data) => {
@@ -504,24 +355,6 @@ export {
   handleSendVerifyEmail,
   handleVerifyEmail,
   handleChangePassword,
-  CreateNewProduct,
-  getAllProductUser,
-  getAllProductAdmin,
-  getAllProductService,
-  handleBanProductService,
-  handleActiveProductService,
-  getDetailProductByIdService,
-  UpdateProductService,
-  getAllProductDetailByIdService,
-  getAllProductDetailImageByIdService,
-  CreateNewProductDetailService,
-  getProductDetailByIdService,
-  UpdateProductDetailService,
-  createNewProductImageService,
-  getProductDetailImageByIdService,
-  UpdateProductDetailImageService,
-  DeleteProductDetailImageService,
-  DeleteProductDetailService,
   createNewBannerService,
   updateBannerService,
   deleteBannerService,
@@ -533,34 +366,18 @@ export {
   deleteTypeShipService,
   getDetailTypeShipByIdService,
   getAllTypeShip,
-  getAllProductDetailSizeByIdService,
-  createNewProductSizeService,
-  getProductDetailSizeByIdService,
-  UpdateProductDetailSizeService,
-  DeleteProductDetailSizeService,
   createNewReviewService,
   getAllReviewByProductIdService,
   ReplyReviewService,
   deleteReviewService,
-  getProductFeatureService,
-  getProductNewService,
   addShopCartService,
   getAllShopCartByUserIdService,
   deleteItemShopCartService,
-  createNewOrderService,
   createNewAddressUserrService,
   getAllAddressUserByUserIdService,
   deleteAddressUserService,
   editAddressUserService,
   getDetailAddressUserByIdService,
-  getAllOrder,
-  getDetailOrder,
-  updateStatusOrderService,
-  updateShippingInfoService,
-  updateRefundStatusService,
-  getAllOrdersByUser,
-  paymentOrderService,
-  paymentOrderSuccessService,
   createNewRoom,
   sendMessage,
   loadMessage,
@@ -594,13 +411,9 @@ export {
   createNewReceiptDetailService,
   getStatisticOverturn,
   getStatisticProfit,
-  getProductShopcartService,
   getDetailUserByEmail,
   getStatisticStockProduct,
   getExchangeRate,
-  paymentOrderVnpayService,
-  confirmOrderVnpay,
-  paymentOrderVnpaySuccessService,
   getAllTypeVoucherService,
   createNewTypeVoucherService,
   updateTypeVoucherService,

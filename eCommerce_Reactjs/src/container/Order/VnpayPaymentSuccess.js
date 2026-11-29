@@ -1,9 +1,7 @@
 import React, { useEffect, useMemo } from 'react';
 import { NavLink, useLocation  } from 'react-router-dom';
 
-import {
-    paymentOrderVnpaySuccessService,confirmOrderVnpay
-} from '../../services/userService';
+import { paymentOrderVnpaySuccessService, confirmOrderVnpay } from '../../services/orderService';
 import './OrderHomePage.scss';
 
 import { toast } from 'react-toastify';

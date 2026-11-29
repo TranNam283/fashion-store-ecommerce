@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect } from 'react';
 import { toast } from 'react-toastify';
-import {paymentOrderSuccessService} from '../../services/userService'
+import { paymentOrderSuccessService } from '../../services/orderService';
 import { useLocation } from "react-router-dom";
 
 

@@ -1,7 +1,5 @@
 "use strict";
 
-const { sequelize } = require("../models");
-
 module.exports = {
   up: async (queryInterface, Sequelize) => {
     // Keep schema aligned with current AddressUser model + ecom.sql seed

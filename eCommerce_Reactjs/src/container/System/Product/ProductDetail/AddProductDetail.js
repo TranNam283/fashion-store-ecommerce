@@ -7,7 +7,7 @@ import '../AddProduct.scss';
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
 import { useFetchAllcode } from '../../../customize/fetch';
-import { CreateNewProductDetailService, } from '../../../../services/userService';
+import { CreateNewProductDetailService } from '../../../../services/productService';
 const AddProductDetail = (props) => {
     const { data: dataSize } = useFetchAllcode('SIZE')
     const { id } = useParams()

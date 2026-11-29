@@ -1,5 +1,6 @@
 // Test setup file
 require("dotenv").config({ path: ".env.test" });
+process.env.JWT_SECRET = process.env.JWT_SECRET || "local-test-only-secret";
 
 // Mock console to reduce noise in tests
 global.console = {

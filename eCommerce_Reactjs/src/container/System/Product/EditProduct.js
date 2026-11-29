@@ -7,7 +7,7 @@ import './AddProduct.scss';
 import MarkdownIt from 'markdown-it';
 import MdEditor from 'react-markdown-editor-lite';
 import 'react-markdown-editor-lite/lib/index.css';
-import { getDetailProductByIdService, UpdateProductService } from '../../../services/userService';
+import { getDetailProductByIdService, UpdateProductService } from '../../../services/productService';
 const EditProduct = (props) => {
     const mdParser = new MarkdownIt();
     const { id } = useParams();

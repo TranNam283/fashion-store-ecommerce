@@ -4,7 +4,8 @@ import { useDispatch } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { addItemCartStart } from '../../action/ShopCartAction';
-import { getDetailProductByIdService, getAllAddressUserByUserIdService } from '../../services/userService';
+import { getDetailProductByIdService } from '../../services/productService';
+import { getAllAddressUserByUserIdService } from '../../services/userService';
 import CommonUtils from '../../utils/CommonUtils';
 import './AddToCartModal.scss';
 
