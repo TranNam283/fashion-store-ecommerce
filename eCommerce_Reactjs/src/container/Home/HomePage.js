@@ -4,7 +4,8 @@ import MainFeature from "../../component/HomeFeature/MainFeature";
 import ProductFeature from "../../component/HomeFeature/ProductFeature";
 import NewProductFeature from "../../component/HomeFeature/NewProductFeature"
 import HomeBlog from '../../component/HomeFeature/HomeBlog';
-import { getAllBanner, getProductFeatureService, getProductNewService, getNewBlog } from '../../services/userService';
+import { getAllBanner, getNewBlog } from '../../services/userService';
+import { getProductFeatureService, getProductNewService } from '../../services/productService';
 import Slider from 'react-slick';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";

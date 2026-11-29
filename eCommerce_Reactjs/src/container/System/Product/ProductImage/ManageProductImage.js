@@ -1,9 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-    getAllProductDetailImageByIdService, createNewProductImageService, UpdateProductDetailImageService,
-    DeleteProductDetailImageService, getAllProductDetailSizeByIdService, createNewProductSizeService,
-    UpdateProductDetailSizeService, DeleteProductDetailSizeService
-} from '../../../../services/userService';
+  getAllProductDetailImageByIdService,
+  createNewProductImageService,
+  UpdateProductDetailImageService,
+  DeleteProductDetailImageService,
+  getAllProductDetailSizeByIdService,
+  createNewProductSizeService,
+  UpdateProductDetailSizeService,
+  DeleteProductDetailSizeService,
+} from '../../../../services/productService';
 import { toast } from 'react-toastify';
 import './ManageProductImage.scss';
 import Lightbox from 'yet-another-react-lightbox';

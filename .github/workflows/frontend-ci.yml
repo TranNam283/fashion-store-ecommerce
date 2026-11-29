@@ -28,6 +28,7 @@ jobs:
           cache-dependency-path: eCommerce_Reactjs/package-lock.json
 
       - name: Install dependencies
+        id: install
         working-directory: ./eCommerce_Reactjs
         run: npm ci
 
@@ -36,6 +37,7 @@ jobs:
         run: npm run lint || echo "No linter configured"
 
       - name: Run unit tests
+        id: unit
         working-directory: ./eCommerce_Reactjs
         run: |
           set -o pipefail
@@ -44,19 +46,32 @@ jobs:
           CI: true
 
       - name: Run Cypress E2E (smoke)
-        uses: cypress-io/github-action@v6
-        with:
-          working-directory: ./eCommerce_Reactjs
-          install: false
-          start: npm start
-          wait-on: http://localhost:3000
-          wait-on-timeout: 120
-          browser: chrome
-          spec: cypress/e2e/homepage.cy.js,cypress/e2e/auth-login.cy.js,cypress/e2e/shop-browse.cy.js,cypress/e2e/cart-view.cy.js
+        id: smoke
+        working-directory: ./eCommerce_Reactjs
+        run: |
+          set -o pipefail
+          npm start > ci-frontend-server.log 2>&1 &
+          frontend_pid=$!
+          trap 'kill "$frontend_pid" 2>/dev/null || true' EXIT
+
+          if ! curl --fail --silent --show-error --retry 60 --retry-all-errors \
+            --retry-delay 2 --retry-max-time 120 --max-time 3 \
+            http://127.0.0.1:3000/ > /dev/null; then
+            tail -n 100 ci-frontend-server.log
+            exit 1
+          fi
+
+          # Cypress 13 cannot switch specs on Chrome 158.
+          npm run cy:run -- --browser electron \
+            --config baseUrl=http://127.0.0.1:3000 \
+            --spec 'cypress/e2e/homepage.cy.js,cypress/e2e/auth-login.cy.js,cypress/e2e/shop-browse.cy.js,cypress/e2e/cart-view.cy.js' \
+            2>&1 | tee ci-frontend-cypress.log
         env:
           CI: false
           BROWSER: none
+          HOST: 127.0.0.1
           PORT: 3000
+          REACT_APP_BACKEND_URL: http://127.0.0.1:3000
 
       - name: Upload Cypress artifacts (on failure)
         if: failure()
@@ -69,6 +84,7 @@ jobs:
           retention-days: 14
 
       - name: Build production
+        id: build
         working-directory: ./eCommerce_Reactjs
         run: npm run build
 
@@ -78,8 +94,12 @@ jobs:
         run: |
           mkdir -p ci-fail-logs
           LOG_FILE="ci-fail-logs/${GITHUB_JOB}-${GITHUB_RUN_ID}.log"
-          echo "==== FRONTEND TEST OUTPUT (tail 100 lines) ====" > "$LOG_FILE"
-          tail -n 100 ci-frontend-test.log >> "$LOG_FILE" || true
+          for log in ci-frontend-test.log ci-frontend-server.log ci-frontend-cypress.log; do
+            if [ -f "$log" ]; then
+              echo "==== $log (tail 100 lines) ===="
+              tail -n 100 "$log"
+            fi
+          done > "$LOG_FILE"
           cp "$LOG_FILE" ci-fail-logs/test-output.txt
 
       - name: Upload failure logs artifact
@@ -90,12 +110,16 @@ jobs:
           path: |
             eCommerce_Reactjs/ci-fail-logs
             eCommerce_Reactjs/ci-frontend-test.log
+            eCommerce_Reactjs/ci-frontend-server.log
+            eCommerce_Reactjs/ci-frontend-cypress.log
           retention-days: 14
 
       - name: Create GitHub Issue + comment PR (frontend)
         if: failure()
         id: create_issue
         uses: actions/github-script@v7
+        env:
+          FAILED_STEP: ${{ steps.install.outcome == 'failure' && 'Install dependencies' || steps.unit.outcome == 'failure' && 'Run unit tests' || steps.smoke.outcome == 'failure' && 'Run Cypress E2E (smoke)' || steps.build.outcome == 'failure' && 'Build production' || 'See workflow logs' }}
         with:
           script: |
             const fs = require('fs');
@@ -141,7 +165,7 @@ jobs:
               `**Repository:** ${context.repo.owner}/${context.repo.repo}`,
               `**Workflow:** ${workflow}`,
               `**Job:** ${job}`,
-              `**Failing step:** Run unit tests` ,
+              `**Failing step:** ${process.env.FAILED_STEP}`,
               `**Commit:** ${sha}`,
               `**PR:** ${prNumber ?? 'N/A'}`,
               `**Run URL:** ${runUrl}`,

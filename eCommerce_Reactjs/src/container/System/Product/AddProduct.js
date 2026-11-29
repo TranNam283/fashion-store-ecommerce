@@ -6,7 +6,7 @@ import CommonUtils from '../../../utils/CommonUtils';
 import './AddProduct.scss';
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
-import { CreateNewProduct } from '../../../services/userService';
+import { CreateNewProduct } from '../../../services/productService';
 import MarkdownIt from 'markdown-it';
 import MdEditor from 'react-markdown-editor-lite';
 import 'react-markdown-editor-lite/lib/index.css';

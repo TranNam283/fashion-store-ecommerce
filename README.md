@@ -1,55 +1,73 @@
 # Fashion Store E-Commerce
 
-Dự án website thương mại điện tử sử dụng React.js + Node.js + MySQL.
+Dự án website thương mại điện tử sử dụng React.js, Express và MySQL.
 
-##  Hướng dẫn chạy dự án với Docker (KHUYÊN DÙNG)
+## Cấu trúc thư mục
 
-### Chỉ cần 2 lệnh:
-
-```bash
-# 1. Clone repository
-git clone https://github.com/TranNam283/fashion-store-ecommerce.git
-cd fashion-store-ecommerce
-
-# 2. Chạy Docker (TỰ ĐỘNG import dữ liệu)
-docker-compose up -d --build
+```text
+eCommerce_Reactjs/   Giao diện cửa hàng và quản trị
+├── src/container/   Trang và luồng nghiệp vụ
+├── src/component/   Thành phần giao diện dùng lại
+├── src/services/    Các hàm gọi API
+└── cypress/         Kiểm thử end-to-end
+ecomAPI/             API Express
+├── src/route/       Khai báo endpoint
+├── src/controllers/ Xử lý yêu cầu HTTP
+├── src/services/    Logic nghiệp vụ
+├── src/models/      Mô hình Sequelize
+├── src/migrations/  Lịch sử thay đổi schema
+└── tests/           Kiểm thử unit, API và integration
+docs/                Tài liệu dự án
+performance/k6/      Kịch bản kiểm thử tải
+ecom.sql             Schema và dữ liệu mẫu cho Docker và CI
 ```
 
-### Chờ 2-3 phút và truy cập:
+## Chạy dự án với Docker
+
+```bash
+git clone https://github.com/TranNam283/fashion-store-ecommerce.git
+cd fashion-store-ecommerce
+docker compose up -d --build
+```
+
+### Địa chỉ truy cập
+
 - **Frontend**: http://localhost:3000
 - **Backend API**: http://localhost:8080
 - **MySQL**: localhost:3307
 
-** Dữ liệu sẽ được import TỰ ĐỘNG - Không cần làm gì thêm!**
+Có thể xem log khi MySQL nạp `ecom.sql` lần đầu và khi backend chạy migration.
 
-### Kiểm tra logs:
 ```bash
-# Xem tất cả logs
-docker-compose logs -f
-
-# Xem quá trình import dữ liệu
-docker-compose logs data-importer
+docker compose logs -f mysql backend
 ```
 
-### Reset và chạy lại:
+Để tạo lại dữ liệu mẫu, xóa volume MySQL. Lệnh này xóa cả dữ liệu đã nhập thêm trong MySQL cục bộ.
+
 ```bash
-# Xóa hết và chạy lại
-docker-compose down -v
-docker-compose up -d --build
+docker compose down -v
+docker compose up -d --build
 ```
 
----
+## Cấu hình và kiểm thử
 
-##  Tài liệu chi tiết
+Khi chạy ứng dụng ngoài Docker, sao chép `.env.example` thành `.env` trong từng thư mục ứng dụng và điền cấu hình cục bộ. Có thể tạo thêm `ecomAPI/.env.test` để cung cấp cấu hình riêng cho test MySQL.
 
-- [DOCKER_README.md](DOCKER_README.md) - Hướng dẫn Docker chi tiết
-- [IMPORT_GUIDE.md](IMPORT_GUIDE.md) - Hướng dẫn import dữ liệu thủ công (nếu cần)
+Chạy lệnh sau trong `ecomAPI/` để tạo báo cáo kiểm thử và coverage dùng trong tài liệu vấn đáp.
+
+```bash
+npm test -- --runInBand --json --outputFile=jest-results.json
+```
+
+Sequelize sắp xếp migration theo tên file và lưu tên đã chạy trong `SequelizeMeta`. Khi thêm migration, dùng tên đứng sau các migration hiện có, chẳng hạn `migration-zzz-YYYYMMDDHHMMSS-mo-ta.js`.
+
+- [Tài liệu vấn đáp dự án](docs/VAN_DAP_PREP.md)
 
 ##  Công nghệ sử dụng
 
 - **Frontend**: React.js
 - **Backend**: Node.js + Express.js
-- **Database**: MySQL 8.0
+- **Database**: MySQL 8.4
 - **ORM**: Sequelize
 - **Containerization**: Docker + Docker Compose
 

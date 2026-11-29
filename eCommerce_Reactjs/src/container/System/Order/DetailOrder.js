@@ -1,6 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
-import { getDetailOrder, updateStatusOrderService, updateShippingInfoService, updateRefundStatusService } from '../../../services/userService';
+import {
+  getDetailOrder,
+  updateStatusOrderService,
+  updateShippingInfoService,
+  updateRefundStatusService,
+} from '../../../services/orderService';
 import './../../Order/OrderHomePage.scss';
 import { toast } from 'react-toastify';
 import storeVoucherLogo from '../../../../src/resources/img/storeVoucher.png'

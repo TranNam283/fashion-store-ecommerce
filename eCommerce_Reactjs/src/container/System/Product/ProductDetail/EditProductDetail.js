@@ -4,7 +4,7 @@ import { toast } from 'react-toastify';
 import { useParams } from "react-router-dom";
 import 'react-toastify/dist/ReactToastify.css';
 import '../AddProduct.scss';
-import { getProductDetailByIdService, UpdateProductDetailService } from '../../../../services/userService';
+import { getProductDetailByIdService, UpdateProductDetailService } from '../../../../services/productService';
 const EditProductDetail = (props) => {
 
     const [inputValues, setInputValues] = useState({

@@ -1,12 +1,12 @@
 import axios from "../axios";
 import {
   handleLoginService,
-  getAllProductUser,
   addShopCartService,
   getAllShopCartByUserIdService,
   deleteItemShopCartService,
-  createNewOrderService,
 } from "./userService";
+import { getAllProductUser } from "./productService";
+import { createNewOrderService } from "./orderService";
 
 jest.mock("../axios", () => ({
   get: jest.fn(),

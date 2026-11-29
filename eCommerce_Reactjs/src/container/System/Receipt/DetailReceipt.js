@@ -3,11 +3,8 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useParams } from 'react-router-dom';
 
-import {
-    createNewReceiptDetailService,
-    getAllProductAdmin,
-    getDetailReceiptByIdService
-} from '../../../services/userService';
+import { createNewReceiptDetailService, getDetailReceiptByIdService } from '../../../services/userService';
+import { getAllProductAdmin } from '../../../services/productService';
 import CommonUtils from '../../../utils/CommonUtils';
 
 const DetailReceipt = (props) => {

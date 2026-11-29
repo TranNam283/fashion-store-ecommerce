@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ItemProduct from '../Product/ItemProduct';
-import { getAllProductUser } from '../../services/userService';
+import { getAllProductUser } from '../../services/productService';
 import { PAGINATION } from '../../utils/constant';
 import ReactPaginate from 'react-paginate';
 import FormSearch from '../Search/FormSearch';

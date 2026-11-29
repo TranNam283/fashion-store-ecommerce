@@ -1,0 +1,12 @@
+/.idea/
+/.npm-cache/
+.DS_Store
+_DS_Store
+
+**/.env
+**/.env.*
+!**/.env.example
+
+/ecomAPI/coverage/
+/ecomAPI/jest-results.json
+/eCommerce_Reactjs/Dockerfile.bak

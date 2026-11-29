@@ -16,4 +16,4 @@ COPY . .
 EXPOSE 8080
 
 # Start in production mode (ensure DB schema is up-to-date)
-CMD ["sh", "-c", "sleep 10 && npx sequelize-cli db:migrate && npm run start:prod"]
+CMD ["npm", "run", "start:prod"]

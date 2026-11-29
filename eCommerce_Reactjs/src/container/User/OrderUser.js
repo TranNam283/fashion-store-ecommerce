@@ -4,7 +4,8 @@ import { toast } from 'react-toastify';
 import { useParams, useHistory } from "react-router-dom";
 import './OrderUser.scss';
 import { useDispatch } from 'react-redux';
-import { getAllOrdersByUser, updateStatusOrderService, addShopCartService } from '../../services/userService'
+import { getAllOrdersByUser, updateStatusOrderService } from '../../services/orderService';
+import { addShopCartService } from '../../services/userService';
 import CommonUtils from '../../utils/CommonUtils';
 import { getItemCartStart } from '../../action/ShopCartAction';
 function OrderUser(props) {
