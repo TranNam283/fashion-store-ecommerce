@@ -415,4 +415,4 @@ Báo cáo ghi nhận hai lỗi đã xử lý trong phạm vi đồ án, gồm m�
 
 ![Số lỗi theo mức độ nghiêm trọng trong báo cáo](docs/images/thong-ke-loi.png)
 
-Khi phát hiện lỗi mới, nhóm ghi lại bước tái hiện và bằng chứng, phân loại mức độ, sửa nguyên nhân, rồi chạy lại test liên quan và test hồi quy. Xem [tài liệu vấn đáp và cách chạy kiểm thử](docs/VAN_DAP_PREP.md).
+Khi phát hiện lỗi mới, nhóm ghi lại bước tái hiện và bằng chứng, phân loại mức độ, sửa nguyên nhân, rồi chạy lại test liên quan và test hồi quy.
